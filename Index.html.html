@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hafidha Journey 2026–2027</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F3EFE9',
+            emeraldDeep: '#1B4332',
+            emeraldMid: '#2D6A4F',
+            sageSoft: '#D8F3DC',
+            sageMid: '#B7E4C7',
+            goldMuted: '#C9A227',
+            goldSoft: '#FDF6E3',
+            charcoal: '#1F2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Amiri', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbar & subtle geometric accent */
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    }
+    .header-pattern {
+      background-color: #1B4332;
+      background-image: radial-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(216, 243, 220, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .tab-active {
+      background-color: #1B4332;
+      color: #FAF8F5;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.18);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.06);
+    }
+    .custom-checkbox {
+      accent-color: #1B4332;
+      width: 1.15rem;
+      height: 1.15rem;
+      cursor: pointer;
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP DASHBOARD HEADER -->
+  <header class="header-pattern text-ivory shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="font-serif text-goldMuted text-lg sm:text-xl tracking-wide mb-0.5">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Hafidha Journey <span class="text-sageMid font-normal">2026–2027</span></h1>
+          <p class="text-sageSoft/85 text-sm mt-1">Dec 23, 2026 → Oct 31, 2027 • 313-Day Personal Hifz &amp; Revision Companion</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="jumpToToday()" class="px-4 py-2.5 rounded-xl bg-goldMuted hover:bg-yellow-600 text-charcoal font-semibold text-sm shadow transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Jump to Today
+          </button>
+          <button onclick="openAddTaskModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 transition flex items-center gap-1.5">
+            <span>+</span> Add Extra Day
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-sageSoft/80 font-medium">Overall Progress</p>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="statPercent" class="text-2xl sm:text-3xl font-bold text-white">0%</span>
+            <span id="statDaysCompleted" class="text-xs text-sageMid font-medium">0 / 313 days</span>
+          </div>
+          <div class="w-full h-2 bg-black/25 rounded-full mt-3 overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-sageMid to-goldMuted rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-sageSoft/80 font-medium">Current Streak</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="statStreak" class="text-2xl sm:text-3xl font-bold text-white">0</span>
+            <span class="text-sm text-sageSoft/85">days</span>
+          </div>
+          <p class="text-xs text-sageMid mt-2">Keep showing up consistently</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-sageSoft/80 font-medium">Target Khatam</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="statCountdown" class="text-2xl sm:text-3xl font-bold text-goldMuted">—</span>
+            <span class="text-sm text-sageSoft/85">days left</span>
+          </div>
+          <p id="statTargetDate" class="text-xs text-sageSoft/80 mt-2">Oct 31, 2027 (in sha Allah)</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-sageSoft/80 font-medium">Red Pages Open</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="statRedPages" class="text-2xl sm:text-3xl font-bold text-white">0</span>
+            <span class="text-sm text-sageSoft/85">to review</span>
+          </div>
+          <button onclick="switchTab('redpages')" class="text-xs text-goldMuted hover:underline mt-2 inline-block">Open Red Pages Log →</button>
+        </div>
+      </div>
+
+      <!-- MINI PHASE PROGRESS PILLS -->
+      <div id="phasePillsContainer" class="flex flex-wrap gap-2 mt-5"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- NAVIGATION TABS -->
+    <nav class="flex flex-wrap gap-2 mb-6 bg-cream p-1.5 rounded-2xl border border-stone-200/80 w-fit">
+      <button id="tab-daily" onclick="switchTab('daily')" class="tab-active px-4 py-2 rounded-xl text-sm font-semibold transition">Daily Plan</button>
+      <button id="tab-phases" onclick="switchTab('phases')" class="px-4 py-2 rounded-xl text-sm font-semibold text-charcoal/80 hover:bg-white/70 transition">Phase Overview</button>
+      <button id="tab-redpages" onclick="switchTab('redpages')" class="px-4 py-2 rounded-xl text-sm font-semibold text-charcoal/80 hover:bg-white/70 transition">Red Pages Log</button>
+      <button id="tab-adjust" onclick="switchTab('adjust')" class="px-4 py-2 rounded-xl text-sm font-semibold text-charcoal/80 hover:bg-white/70 transition">Adjust &amp; Backup</button>
+    </nav>
+
+    <!-- TAB 1: DAILY PLAN -->
+    <section id="view-daily" class="space-y-5">
+      <!-- Filter & Search Bar -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-sm flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <div class="flex flex-wrap gap-2.5 flex-1">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search surah, juz, notes (e.g. Baqarah, Kahf)..."
+            oninput="renderDailyList()"
+            class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40 focus:border-emeraldMid"
+          />
+          <select id="filterPhase" onchange="renderDailyList()" class="px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40">
+            <option value="all">All Phases (1–6)</option>
+            <option value="1">Phase 1: Winter Sprint</option>
+            <option value="2">Phase 2: Ali 'Imran &amp; Nisa</option>
+            <option value="3">Phase 3: Breather (30–27)</option>
+            <option value="4">Phase 4: Kahf → Naml → 26</option>
+            <option value="5">Phase 5: New Hifz (Gap)</option>
+            <option value="6">Phase 6: Consolidation</option>
+          </select>
+          <select id="filterStatus" onchange="renderDailyList()" class="px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40">
+            <option value="all">All Statuses</option>
+            <option value="pending">Remaining / Pending</option>
+            <option value="done">Done</option>
+            <option value="partial">Partial / Not Enough</option>
+            <option value="extra">Did Extra ⭐</option>
+            <option value="skipped">Skipped</option>
+          </select>
+        </div>
+        <div class="text-xs text-stone-500 font-medium whitespace-nowrap">
+          Showing <span id="visibleCount" class="text-emeraldDeep font-bold">0</span> entries
+        </div>
+      </div>
+
+      <!-- Day Cards Container -->
+      <div id="dailyListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: PHASE OVERVIEW -->
+    <section id="view-phases" class="hidden space-y-4">
+      <div id="phasesOverviewGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: RED PAGES LOG -->
+    <section id="view-redpages" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm">
+        <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-1">Log a Stubborn "Red Page"</h2>
+        <p class="text-sm text-stone-500 mb-4">Track specific ayahs, transitions, or mutashabihat that keep hesitating so they never get forgotten.</p>
+        <form onsubmit="addRedPage(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="rpSurah" required type="text" placeholder="Surah (e.g. Al-Baqarah)" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+          <input id="rpPage" required type="text" placeholder="Page / Ayah (e.g. p.22, v.142)" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+          <select id="rpStatus" class="px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40">
+            <option value="Shaky">Shaky</option>
+            <option value="Needs Repeat">Needs Repeat</option>
+            <option value="Fixed">Fixed</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition">+ Add Red Page</button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-charcoal">Tracked Red Pages</h3>
+          <span id="redPageTotalLabel" class="text-xs px-2.5 py-1 rounded-full bg-cream text-stone-600 font-medium">0 items</span>
+        </div>
+        <div id="redPagesList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADJUST & BACKUP -->
+    <section id="view-adjust" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Smart Date Shifter -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-1">Shift Remaining Dates</h2>
+            <p class="text-sm text-stone-600 mb-4">
+              Fell behind by a day? Or completed extra and want to pull your target date closer? This shifts all <strong>uncompleted</strong> days (Pending, Partial, Skipped) forward or backward.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="shiftFutureDates(1)" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition">+1 Day (Push Back)</button>
+            <button onclick="shiftFutureDates(-1)" class="px-4 py-2.5 rounded-xl bg-sageSoft hover:bg-sageMid text-emeraldDeep font-semibold text-sm transition">−1 Day (Pull Earlier)</button>
+            <button onclick="shiftFutureDates(7)" class="px-4 py-2.5 rounded-xl bg-cream hover:bg-stone-200 text-charcoal font-medium text-sm transition">+1 Week</button>
+          </div>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-1">Backup &amp; Restore</h2>
+            <p class="text-sm text-stone-600 mb-4">
+              Everything is saved automatically in your browser's <code class="bg-cream px-1.5 py-0.5 rounded text-xs">localStorage</code>. Export a JSON copy periodically to keep your progress safe across devices.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-goldMuted hover:bg-yellow-600 text-charcoal font-semibold text-sm transition">Export JSON Backup</button>
+            <label class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition cursor-pointer">
+              Import JSON
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+            <button onclick="confirmResetPlan()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-sm transition">Reset to Default</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Extra Task Note -->
+      <div class="bg-goldSoft border border-goldMuted/30 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h3 class="font-semibold text-emeraldDeep">Need a catch-up or bonus day?</h3>
+          <p class="text-sm text-stone-700 mt-0.5">Add a custom day entry anywhere in your plan without messing up your existing tasks.</p>
+        </div>
+        <button onclick="openAddTaskModal()" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm whitespace-nowrap transition">+ Add Custom Day</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500">
+    May Allah make this journey easy, consistent, and full of barakah • Saved automatically on your device
+  </footer>
+
+  <!-- EDIT / ADD DAY MODAL -->
+  <div id="editModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="bg-emeraldDeep text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-serif text-xl font-bold">Edit Day</h3>
+        <button onclick="closeEditModal()" class="text-white/80 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveDayEdit(event)" class="p-5 space-y-4">
+        <input type="hidden" id="editDayId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Date</label>
+            <input id="editDate" required type="date" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Phase</label>
+            <select id="editPhase" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40">
+              <option value="1">Phase 1: Winter Sprint</option>
+              <option value="2">Phase 2: Ali 'Imran &amp; Nisa</option>
+              <option value="3">Phase 3: Breather (30–27)</option>
+              <option value="4">Phase 4: Kahf → Naml → 26</option>
+              <option value="5">Phase 5: New Hifz (Gap)</option>
+              <option value="6">Phase 6: Consolidation</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Main Task (Restore / Sabaq)</label>
+          <input id="editMainTask" required type="text" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Sabqi / Recap</label>
+            <input id="editSabqi" type="text" placeholder="Optional" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Manzil</label>
+            <input id="editManzil" type="text" placeholder="Optional" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Status</label>
+          <select id="editStatus" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40">
+            <option value="pending">Pending</option>
+            <option value="done">Done</option>
+            <option value="partial">Partial / Not Enough</option>
+            <option value="extra">Did Extra ⭐</option>
+            <option value="skipped">Skipped</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Personal Notes</label>
+          <textarea id="editNotes" rows="3" placeholder="e.g. Struggled with ayah 42, repeat tomorrow..." class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-emeraldMid/40"></textarea>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="deleteDayBtn" onclick="deleteCurrentDay()" class="px-3.5 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-sm font-medium transition">Delete Day</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-cream hover:bg-stone-200 text-charcoal text-sm font-medium transition">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-semibold transition">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastMsg" class="toast-enter bg-emeraldDeep text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-medium border border-goldMuted/40"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_PLAN = 'hafidha_journey_plan_v1';
+    const STORAGE_KEY_RED = 'hafidha_journey_redpages_v1';
+
+    const PHASES = {
+      1: { name: 'Phase 1: Winter Holiday Sprint', dates: 'Dec 23, 2026 – Jan 3, 2027', color: 'bg-emerald-800 text-white' },
+      2: { name: "Phase 2: Finish Ali 'Imran & An-Nisa", dates: 'Jan 4 – Jan 20, 2027', color: 'bg-emerald-700 text-white' },
+      3: { name: 'Phase 3: Breather Block (Juz 30–27)', dates: 'Jan 21 – Feb 7, 2027', color: 'bg-teal-700 text-white' },
+      4: { name: 'Phase 4: Kahf → An-Naml → Juz 26', dates: 'Feb 8 – Mar 21, 2027', color: 'bg-amber-700 text-white' },
+      5: { name: 'Phase 5: New Hifz (Connecting the Gap)', dates: 'Mar 22 – Jul 25, 2027', color: 'bg-emeraldDeep text-goldSoft' },
+      6: { name: 'Phase 6: 30-Juz Consolidation & Khatam', dates: 'Jul 26 – Oct 31, 2027', color: 'bg-yellow-700 text-white' },
+    };
+
+    const STATUS_STYLES = {
+      pending: 'bg-stone-100 text-stone-600 border-stone-200',
+      done: 'bg-sageSoft text-emeraldDeep border-sageMid',
+      partial: 'bg-amber-50 text-amber-800 border-amber-200',
+      extra: 'bg-goldSoft text-yellow-800 border-goldMuted/50',
+      skipped: 'bg-rose-50 text-rose-700 border-rose-200',
+    };
+
+    // Helper: Date arithmetic without timezone drift
+    function addDaysISO(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function formatDisplayDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    }
+
+    function getDayOfWeek(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sun, 6=Sat
+    }
+
+    // Generate the complete 313-day default plan (Dec 23, 2026 – Oct 31, 2027)
+    function buildDefaultPlan() {
+      const list = [];
+      let idCounter = 1;
+      const push = (date, phase, mainTask, sabqi = '', manzil = '') => {
+        list.push({
+          id: 'day-' + (idCounter++),
+          date,
+          phase,
+          mainTask,
+          sabqi,
+          manzil,
+          mainDone: false,
+          recapDone: false,
+          status: 'pending',
+          notes: '',
+        });
+      };
+
+      // PHASE 1: Dec 23, 2026 – Jan 3, 2027
+      const p1 = [
+        ['2026-12-23', 'Restore Juz 1 (~22 pp, 3 sittings)', '15m closed recap', ''],
+        ['2026-12-24', 'Restore Juz 2 pp. 1–7', '15m Juz 1 recap', ''],
+        ['2026-12-25', 'Restore Juz 2 pp. 8–14', '15m Juz 1 recap', ''],
+        ['2026-12-26', 'Restore Juz 2 pp. 15–20', '20m Juz 1–2 weak spots', ''],
+        ['2026-12-27', '0 new — Blind audit Juz 1–2 + rest', '', 'Audit Juz 1–2'],
+        ['2026-12-28', 'Restore Juz 3 pp. 1–7', '15m Juz 2 recap', ''],
+        ['2026-12-29', 'Restore Juz 3 pp. 8–14', '15m Juz 2 recap', ''],
+        ['2026-12-30', 'Restore Juz 3 pp. 15–20 (finish Baqarah)', '20m Juz 3 recap', ''],
+        ['2026-12-31', "Restore Ali 'Imran pp. 1–6", '15m Baqarah anchor', ''],
+        ['2027-01-01', "Restore Ali 'Imran pp. 7–12", '15m Baqarah anchor', ''],
+        ['2027-01-02', "Restore Ali 'Imran pp. 13–18", '20m red-page fix', ''],
+        ['2027-01-03', "0 new — Consolidate Ali 'Imran 1–18 + rest", '', "Consolidate Ali 'Imran"],
+      ];
+      p1.forEach(([d, m, s, mz]) => push(d, 1, m, s, mz));
+
+      // PHASE 2: Jan 4 – Jan 20, 2027
+      const p2 = [
+        ['2027-01-04', "Restore Ali 'Imran pp. 19–27 (finish)", '', '0.5 Juz (Juz 1)'],
+        ['2027-01-05', 'Restore An-Nisa pp. 1–4', '', '0.5 Juz (Juz 2)'],
+        ['2027-01-06', 'Restore An-Nisa pp. 5–8', '', '0.5 Juz (Juz 3)'],
+        ['2027-01-07', 'Restore An-Nisa pp. 9–12', '', "0.5 Juz (Ali 'Imran)"],
+        ['2027-01-08', 'Restore An-Nisa pp. 13–16', '', '0.5 Juz (Juz 1)'],
+        ['2027-01-09', 'Restore An-Nisa pp. 17–20', '', '1 Juz (Juz 2–3)'],
+        ['2027-01-10', '0 new — Red-page repair + buffer/rest', '', 'Buffer / rest'],
+        ['2027-01-11', 'Restore An-Nisa pp. 21–24', '', "0.5 Juz (Ali 'Imran)"],
+        ['2027-01-12', 'Restore An-Nisa pp. 25–28', '', '0.5 Juz (Juz 1)'],
+        ['2027-01-13', 'Restore An-Nisa pp. 29–32', '', '0.5 Juz (Juz 2)'],
+        ['2027-01-14', 'Restore An-Nisa pp. 33–38 (finish)', '', '0.5 Juz (Juz 3)'],
+        ['2027-01-15', '0 new — Blind audit An-Nisa', '', '0.5 Juz'],
+        ['2027-01-16', '0 new — Block A review', '', "1 Juz (Baqarah + Ali 'Imran)"],
+        ['2027-01-17', '0 new — Rest & light review', '', '0.5 Juz (An-Nisa)'],
+        ['2027-01-18', '0 new — Block A sign-off', '', '0.5 Juz (Block A)'],
+        ['2027-01-19', '0 new — Weakest Block A pp.', '', '0.5 Juz'],
+        ['2027-01-20', '0 new — Final Block A lock', '', '0.5 Juz'],
+      ];
+      p2.forEach(([d, m, s, mz]) => push(d, 2, m, s, mz));
+
+      // PHASE 3: Jan 21 – Feb 7, 2027
+      const p3 = [
+        ['2027-01-21', 'Restore Juz 30 pp. 1–6', '', '0.5 Juz (Block A)'],
+        ['2027-01-22', 'Restore Juz 30 pp. 7–12', '', '0.5 Juz (Block A)'],
+        ['2027-01-23', 'Restore Juz 30 pp. 13–23 (finish)', '', '0.5 Juz (Block A)'],
+        ['2027-01-24', '0 new — Salah recap + rest', '', 'Rest'],
+        ['2027-01-25', 'Restore Juz 29 pp. 1–5', '', '0.5 Juz (Block A)'],
+        ['2027-01-26', 'Restore Juz 29 pp. 6–10', '', '0.5 Juz (Block A)'],
+        ['2027-01-27', 'Restore Juz 29 pp. 11–20 (finish)', '', '0.5 Juz (Block A)'],
+        ['2027-01-28', 'Restore Juz 28 pp. 1–5', '', '0.5 Juz (Block A)'],
+        ['2027-01-29', 'Restore Juz 28 pp. 6–10', '', '0.5 Juz (Block A)'],
+        ['2027-01-30', 'Restore Juz 28 pp. 11–20 (finish)', '', '0.5 Juz (Block A)'],
+        ['2027-01-31', '0 new — Audit Juz 30–28 + rest', '', 'Rest'],
+        ['2027-02-01', 'Restore Juz 27 pp. 1–5', '', '0.5 Juz (Block A)'],
+        ['2027-02-02', 'Restore Juz 27 pp. 6–10', '', '0.5 Juz (Block A)'],
+        ['2027-02-03', 'Restore Juz 27 pp. 11–15', '', '0.5 Juz (Block A)'],
+        ['2027-02-04', 'Restore Juz 27 pp. 16–20 (finish)', '', '0.5 Juz (Block A)'],
+        ['2027-02-05', '0 new — Blind check Juz 27–30', '', '0.5 Juz'],
+        ['2027-02-06', '0 new — Combined review', '', '1 Juz (Block A + Breather)'],
+        ['2027-02-07', '0 new — Pre-Ramadan buffer', '', '0.5 Juz'],
+      ];
+      p3.forEach(([d, m, s, mz]) => push(d, 3, m, s, mz));
+
+      // PHASE 4: Feb 8 – Mar 21, 2027 (Kahf → An-Naml → Juz 26)
+      const p4 = [
+        ['2027-02-08', 'Restore Al-Kahf pp. 1–3', '', '0.5 Juz'],
+        ['2027-02-09', 'Restore Al-Kahf pp. 4–6', '', '0.5 Juz'],
+        ['2027-02-10', 'Restore Al-Kahf pp. 7–9', '', '0.5 Juz'],
+        ['2027-02-11', 'Restore Al-Kahf pp. 10–12', '', '0.5 Juz'],
+        ['2027-02-12', 'Restore Al-Kahf pp. 13–15 (finish)', '', '0.5 Juz'],
+        ['2027-02-13', '0 new — Audit Al-Kahf', '', '1 Juz'],
+        ['2027-02-14', '0 new — Buffer / light listening', '', 'Rest'],
+        ['2027-02-15', 'Restore Juz 16 pp. 1–4', '', '0.5 Juz'],
+        ['2027-02-16', 'Restore Juz 16 pp. 5–8', '', '0.5 Juz'],
+        ['2027-02-17', 'Restore Juz 16 pp. 9–12', '', '0.5 Juz'],
+        ['2027-02-18', 'Restore Juz 16 pp. 13–20 (finish)', '', '0.5 Juz'],
+        ['2027-02-19', 'Restore Juz 17 pp. 1–6', '', '0.5 Juz'],
+        ['2027-02-20', 'Restore Juz 17 pp. 7–14', '', '1 Juz'],
+        ['2027-02-21', 'Restore Juz 17 pp. 15–20 (finish) + rest', '', 'Rest'],
+        ['2027-02-22', 'Restore Juz 18 pp. 1–4', '', '0.5 Juz'],
+        ['2027-02-23', 'Restore Juz 18 pp. 5–8', '', '0.5 Juz'],
+        ['2027-02-24', 'Restore Juz 18 pp. 9–12', '', '0.5 Juz'],
+        ['2027-02-25', 'Restore Juz 18 pp. 13–16', '', '0.5 Juz'],
+        ['2027-02-26', 'Restore Juz 18 pp. 17–20 (finish)', '', '0.5 Juz'],
+        ['2027-02-27', 'Restore Juz 19 pp. 1–6', '', '1 Juz'],
+        ['2027-02-28', '0 new — Audit Juz 16–18 + rest', '', 'Rest'],
+        ['2027-03-01', 'Restore Juz 19 pp. 7–10', '', '0.5 Juz'],
+        ['2027-03-02', 'Restore Juz 19 pp. 11–15', '', '0.5 Juz'],
+        ['2027-03-03', 'Restore Juz 19 pp. 16–20 (finish)', '', '0.5 Juz'],
+        ['2027-03-04', 'Restore Juz 20 pp. 1–5 (incl. An-Naml)', '', '0.5 Juz'],
+        ['2027-03-05', 'Restore Juz 20 pp. 6–10', '', '0.5 Juz'],
+        ['2027-03-06', 'Restore Juz 20 pp. 11–15', '', '1 Juz'],
+        ['2027-03-07', 'Restore Juz 20 pp. 16–20 (finish) + rest', '', 'Rest'],
+        ['2027-03-08', 'Restore Juz 21 pp. 1–7', '', '0.5 Juz'],
+        ['2027-03-09', 'Restore Juz 21 pp. 8–14', '', '0.5 Juz'],
+        ['2027-03-10', 'Restore Juz 21 pp. 15–20 (finish)', '', '0.5 Juz'],
+        ['2027-03-11', 'Restore Juz 22 pp. 1–7', '', '0.5 Juz'],
+        ['2027-03-12', 'Restore Juz 22 pp. 8–14', '', '0.5 Juz'],
+        ['2027-03-13', 'Restore Juz 22 pp. 15–20 (finish)', '', '1 Juz'],
+        ['2027-03-14', '0 new — Audit Juz 19–22 + rest', '', 'Rest'],
+        ['2027-03-15', 'Restore Juz 23 pp. 1–7', '', '0.5 Juz'],
+        ['2027-03-16', 'Restore Juz 23 pp. 8–14', '', '0.5 Juz'],
+        ['2027-03-17', 'Restore Juz 23 pp. 15–20 (finish)', '', '0.5 Juz'],
+        ['2027-03-18', 'Restore Juz 24 pp. 1–10', '', '0.5 Juz'],
+        ['2027-03-19', 'Restore Juz 24 pp. 11–20 (finish)', '', '0.5 Juz'],
+        ['2027-03-20', 'Restore Juz 25 (pp. 1–20 sweep)', '', '1 Juz'],
+        ['2027-03-21', 'Restore Juz 26 (meet Juz 27 — all old hifz restored!)', '', 'Rest'],
+      ];
+      p4.forEach(([d, m, s, mz]) => push(d, 4, m, s, mz));
+
+      // PHASE 5: Mar 22 – Jul 25, 2027 (18 weeks = 126 days)
+      const p5Weeks = [
+        { label: "Al-Ma'idah pp. 1–10", days: ["Al-Ma'idah pp. 1–2", "Al-Ma'idah pp. 3–4", "Al-Ma'idah pp. 5–6", "Al-Ma'idah pp. 7–8", "Al-Ma'idah pp. 9–10"], mz: '0.5 Juz', satMz: '1 Juz' },
+        { label: "Al-Ma'idah pp. 11–20", days: ["Al-Ma'idah pp. 11–12", "Al-Ma'idah pp. 13–14", "Al-Ma'idah pp. 15–16", "Al-Ma'idah pp. 17–18", "Al-Ma'idah pp. 19–20"], mz: '0.5 Juz', satMz: '1 Juz' },
+        { label: "Ma'idah + Al-An'am 1–8", days: ["Al-Ma'idah pp. 21–22", "Al-An'am pp. 1–2", "Al-An'am pp. 3–4", "Al-An'am pp. 5–6", "Al-An'am pp. 7–8"], mz: '0.5 Juz', satMz: '1 Juz' },
+        { label: "Al-An'am pp. 9–18", days: ["Al-An'am pp. 9–10", "Al-An'am pp. 11–12", "Al-An'am pp. 13–14", "Al-An'am pp. 15–16", "Al-An'am pp. 17–18"], mz: '0.5 Juz', satMz: '1 Juz' },
+        { label: "An'am + Al-A'raf 1–6", days: ["Al-An'am pp. 19–20", "Al-An'am pp. 21–22", "Al-A'raf pp. 1–2", "Al-A'raf pp. 3–4", "Al-A'raf pp. 5–6"], mz: '0.5 Juz', satMz: '1 Juz' },
+        { label: "Al-A'raf pp. 7–16", days: ["Al-A'raf pp. 7–8", "Al-A'raf pp. 9–10", "Al-A'raf pp. 11–12", "Al-A'raf pp. 13–14", "Al-A'raf pp. 15–16"], mz: '0.5–1 Juz', satMz: '1 Juz' },
+        { label: "A'raf + Al-Anfal 1–2", days: ["Al-A'raf pp. 17–18", "Al-A'raf pp. 19–20", "Al-A'raf pp. 21–22", "Al-A'raf pp. 23–24", "Al-Anfal pp. 1–2"], mz: '0.5–1 Juz', satMz: '1 Juz' },
+        { label: 'Anfal 3–10 + Tawbah 1–2', days: ['Al-Anfal pp. 3–4', 'Al-Anfal pp. 5–6', 'Al-Anfal pp. 7–8', 'Al-Anfal pp. 9–10', 'At-Tawbah pp. 1–2'], mz: '0.5–1 Juz', satMz: '1 Juz' },
+        { label: 'At-Tawbah pp. 3–12', days: ['At-Tawbah pp. 3–4', 'At-Tawbah pp. 5–6', 'At-Tawbah pp. 7–8', 'At-Tawbah pp. 9–10', 'At-Tawbah pp. 11–12'], mz: '0.5–1 Juz', satMz: '1 Juz' },
+        { label: 'Tawbah 13–20 + Yunus 1–2', days: ['At-Tawbah pp. 13–14', 'At-Tawbah pp. 15–16', 'At-Tawbah pp. 17–18', 'At-Tawbah pp. 19–20', 'Yunus pp. 1–2'], mz: '0.5–1 Juz', satMz: '1 Juz' },
+        { label: 'Yunus pp. 3–12', days: ['Yunus pp. 3–4', 'Yunus pp. 5–6', 'Yunus pp. 7–8', 'Yunus pp. 9–10', 'Yunus pp. 11–12'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: 'Hud pp. 1–10', days: ['Hud pp. 1–2', 'Hud pp. 3–4', 'Hud pp. 5–6', 'Hud pp. 7–8', 'Hud pp. 9–10'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: 'Hud 11–14 + Yusuf 1–6', days: ['Hud pp. 11–12', 'Hud pp. 13–14', 'Yusuf pp. 1–2', 'Yusuf pp. 3–4', 'Yusuf pp. 5–6'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: "Yusuf 7–12 + Ar-Ra'd 1–4", days: ['Yusuf pp. 7–8', 'Yusuf pp. 9–10', 'Yusuf pp. 11–12', "Ar-Ra'd pp. 1–2", "Ar-Ra'd pp. 3–4"], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: "Ra'd + Ibrahim + Hijr 1–2", days: ["Ar-Ra'd pp. 5–6", 'Ibrahim pp. 1–2', 'Ibrahim pp. 3–4', 'Ibrahim pp. 5–6', 'Al-Hijr pp. 1–2'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: 'Hijr 3–6 + An-Nahl 1–6', days: ['Al-Hijr pp. 3–4', 'Al-Hijr pp. 5–6', 'An-Nahl pp. 1–2', 'An-Nahl pp. 3–4', 'An-Nahl pp. 5–6'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: 'Nahl 7–14 + Al-Isra 1–2', days: ['An-Nahl pp. 7–8', 'An-Nahl pp. 9–10', 'An-Nahl pp. 11–12', 'An-Nahl pp. 13–14', 'Al-Isra pp. 1–2'], mz: '1 Juz', satMz: '1–1.5 Juz' },
+        { label: 'Al-Isra pp. 3–12 (GAP CLOSED)', days: ['Al-Isra pp. 3–4', 'Al-Isra pp. 5–6', 'Al-Isra pp. 7–8', 'Al-Isra pp. 9–10', 'Al-Isra pp. 11–12 (Complete!)'], mz: '1 Juz', satMz: '1.5 Juz' },
+      ];
+
+      let cursor = '2027-03-22';
+      p5Weeks.forEach((wk, idx) => {
+        for (let i = 0; i < 5; i++) {
+          const sabqiText = (idx === 0 && i === 0) ? '—' : '4–6 pp closed review';
+          push(cursor, 5, `Sabaq 2 pp: ${wk.days[i]}`, sabqiText, wk.mz);
+          cursor = addDaysISO(cursor, 1);
+        }
+        // Saturday link day
+        push(cursor, 5, idx === 17 ? '0 new — Link all of Al-Isra into Al-Kahf' : `0 new — Link week's 10 pp (${wk.label})`, 'Audit week pages', wk.satMz);
+        cursor = addDaysISO(cursor, 1);
+        // Sunday buffer day
+        push(cursor, 5, idx === 17 ? 'All 30 Juz memorised! Alhamdulillah' : '0 new — Buffer / catch-up / rest', '', '0.5 Juz');
+        cursor = addDaysISO(cursor, 1);
+      });
+
+      // PHASE 6: Jul 26 – Oct 31, 2027 (Consolidation & Khatam)
+      let p6Date = '2027-07-26';
+      while (p6Date <= '2027-10-31') {
+        const dow = getDayOfWeek(p6Date); // 0=Sun, 6=Sat
+        if (p6Date === '2027-10-31') {
+          push(p6Date, 6, 'Formal Khatam Target (in sha Allah!)', 'Final polish', 'Completion Milestone');
+        } else if (p6Date <= '2027-08-15') {
+          push(p6Date, 6, dow === 0 ? 'Sweep 1 — Light review / rest' : 'Sweep 1 — 30-Juz consolidation', '', dow === 0 ? '0.5 Juz' : '1.5 Juz');
+        } else if (p6Date <= '2027-09-05') {
+          push(p6Date, 6, dow === 0 ? 'Sweep 2 — Light review / rest' : 'Sweep 2 — Fix flagged red pages', '', dow === 0 ? '0.5 Juz' : '1.5–2 Juz');
+        } else if (p6Date <= '2027-10-03') {
+          push(p6Date, 6, dow === 0 ? 'Sweep 3 — Rest' : 'Sweep 3 — Blind checks w/ listener', '', dow === 0 ? '0.5 Juz' : (dow === 6 ? '2 Juz' : '1–1.5 Juz'));
+        } else {
+          push(p6Date, 6, dow === 0 ? 'Final Audit — Rest' : 'Final Audit — Continuous Khatam prep', 'Mutashabihat check', dow === 0 ? '0.5 Juz' : (dow === 6 ? '2 Juz' : '1–1.5 Juz'));
+        }
+        p6Date = addDaysISO(p6Date, 1);
+      }
+
+      return list;
+    }
+
+    // STATE
+    let plan = [];
+    let redPages = [];
+    let currentTab = 'daily';
+
+    function loadData() {
+      try {
+        const savedPlan = localStorage.getItem(STORAGE_KEY_PLAN);
+        plan = savedPlan ? JSON.parse(savedPlan) : buildDefaultPlan();
+      } catch (e) {
+        plan = buildDefaultPlan();
+      }
+      try {
+        const savedRed = localStorage.getItem(STORAGE_KEY_RED);
+        redPages = savedRed ? JSON.parse(savedRed) : [];
+      } catch (e) {
+        redPages = [];
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PLAN, JSON.stringify(plan));
+        localStorage.setItem(STORAGE_KEY_RED, JSON.stringify(redPages));
+      } catch (e) {
+        showToast('Could not save to localStorage');
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const label = document.getElementById('toastMsg');
+      label.textContent = msg;
+      container.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => container.classList.add('hidden'), 2600);
+    }
+
+    // UPDATE DASHBOARD STATS
+    function renderDashboard() {
+      const total = plan.length;
+      const completed = plan.filter(d => d.status === 'done' || d.status === 'extra').length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('statPercent').textContent = pct + '%';
+      document.getElementById('statDaysCompleted').textContent = `${completed} / ${total} days`;
+      document.getElementById('overallProgressBar').style.width = pct + '%';
+
+      // Streak: consecutive done/extra days from start or ending at last completed
+      let streak = 0;
+      const sorted = [...plan].sort((a, b) => a.date.localeCompare(b.date));
+      const lastDoneIdx = sorted.map(d => (d.status === 'done' || d.status === 'extra')).lastIndexOf(true);
+      if (lastDoneIdx !== -1) {
+        for (let i = lastDoneIdx; i >= 0; i--) {
+          if (sorted[i].status === 'done' || sorted[i].status === 'extra') streak++;
+          else break;
+        }
+      }
+      document.getElementById('statStreak').textContent = streak;
+
+      // Countdown to last plan date (default Oct 31, 2027)
+      const targetIso = sorted.length ? sorted[sorted.length - 1].date : '2027-10-31';
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const diffMs = Date.parse(targetIso + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z');
+      const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+      document.getElementById('statCountdown').textContent = daysLeft;
+      document.getElementById('statTargetDate').textContent = formatDisplayDate(targetIso) + ' (in sha Allah)';
+
+      // Red pages open
+      const openRed = redPages.filter(r => r.status !== 'Fixed').length;
+      document.getElementById('statRedPages').textContent = openRed;
+
+      // Mini Phase Progress Pills
+      const pillsEl = document.getElementById('phasePillsContainer');
+      pillsEl.innerHTML = [1, 2, 3, 4, 5, 6].map(p => {
+        const items = plan.filter(d => d.phase === p);
+        const doneCount = items.filter(d => d.status === 'done' || d.status === 'extra').length;
+        const pPct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+        return `<button onclick="filterToPhase(${p})" class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-sageSoft transition">
+          P${p}: <span class="text-white font-semibold">${pPct}%</span>
+        </button>`;
+      }).join('');
+    }
+
+    function filterToPhase(p) {
+      switchTab('daily');
+      document.getElementById('filterPhase').value = String(p);
+      renderDailyList();
+    }
+
+    // RENDER DAILY PLAN LIST
+    function renderDailyList() {
+      const container = document.getElementById('dailyListContainer');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const fp = document.getElementById('filterPhase').value;
+      const fs = document.getElementById('filterStatus').value;
+
+      const sorted = [...plan].sort((a, b) => a.date.localeCompare(b.date));
+      const filtered = sorted.filter(day => {
+        if (fp !== 'all' && String(day.phase) !== fp) return false;
+        if (fs === 'pending' && (day.status === 'done' || day.status === 'extra')) return false;
+        if (fs !== 'all' && fs !== 'pending' && day.status !== fs) return false;
+        if (q) {
+          const hay = `${day.date} ${day.mainTask} ${day.sabqi} ${day.manzil} ${day.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-stone-200 p-10 text-center text-stone-500">No days match your current filter. Try clearing the search or switching status.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(day => {
+        const isDone = day.status === 'done' || day.status === 'extra';
+        const phaseInfo = PHASES[day.phase] || PHASES[1];
+        const statusCls = STATUS_STYLES[day.status] || STATUS_STYLES.pending;
+        const hasRecap = Boolean(day.sabqi || day.manzil);
+
+        return `
+          <div id="card-${day.id}" class="card-hover bg-white rounded-2xl border ${isDone ? 'border-sageMid bg-sageSoft/20' : 'border-stone-200/80'} p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <input
+                  type="checkbox"
+                  class="custom-checkbox mt-1"
+                  ${isDone ? 'checked' : ''}
+                  title="Mark whole day done"
+                  onchange="toggleWholeDay('${day.id}', this.checked)"
+                />
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-sm font-bold text-emeraldDeep">${formatDisplayDate(day.date)}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${phaseInfo.color}">Phase ${day.phase}</span>
+                    ${day.notes ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-cream text-stone-600">Has note</span>` : ''}
+                  </div>
+
+                  <p class="text-sm sm:text-base font-medium text-charcoal ${isDone ? 'line-through opacity-70' : ''}">${escapeHtml(day.mainTask)}</p>
+
+                  ${hasRecap ? `
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-stone-600">
+                      ${day.sabqi ? `<span class="flex items-center gap-1"><strong class="text-emeraldMid">Recap/Sabqi:</strong> ${escapeHtml(day.sabqi)}</span>` : ''}
+                      ${day.manzil ? `<span class="flex items-center gap-1"><strong class="text-goldMuted">Manzil:</strong> ${escapeHtml(day.manzil)}</span>` : ''}
+                    </div>
+                  ` : ''}
+
+                  ${day.notes ? `<p class="mt-2 text-xs text-stone-500 bg-ivory border border-stone-200/60 rounded-lg px-2.5 py-1.5 italic">${escapeHtml(day.notes)}</p>` : ''}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 pl-7 sm:pl-0">
+                <select
+                  onchange="updateDayStatus('${day.id}', this.value)"
+                  class="text-xs font-semibold px-2.5 py-1.5 rounded-xl border ${statusCls} focus:outline-none cursor-pointer"
+                >
+                  <option value="pending" ${day.status === 'pending' ? 'selected' : ''}>Pending</option>
+                  <option value="done" ${day.status === 'done' ? 'selected' : ''}>Done</option>
+                  <option value="partial" ${day.status === 'partial' ? 'selected' : ''}>Partial / Not Enough</option>
+                  <option value="extra" ${day.status === 'extra' ? 'selected' : ''}>Did Extra ⭐</option>
+                  <option value="skipped" ${day.status === 'skipped' ? 'selected' : ''}>Skipped</option>
+                </select>
+                <button onclick="openEditModal('${day.id}')" class="text-xs font-medium text-emeraldMid hover:text-emeraldDeep hover:underline px-2 py-1">
+                  Edit / Notes
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function toggleWholeDay(id, checked) {
+      const day = plan.find(d => d.id === id);
+      if (!day) return;
+      day.mainDone = checked;
+      day.recapDone = checked;
+      day.status = checked ? 'done' : 'pending';
+      saveData();
+      renderDashboard();
+      renderDailyList();
+      if (checked) showToast('Marked done! Masha Allah ✨');
+    }
+
+    function updateDayStatus(id, status) {
+      const day = plan.find(d => d.id === id);
+      if (!day) return;
+      day.status = status;
+      day.mainDone = (status === 'done' || status === 'extra');
+      day.recapDone = day.mainDone;
+      saveData();
+      renderDashboard();
+      renderDailyList();
+    }
+
+    function jumpToToday() {
+      switchTab('daily');
+      document.getElementById('filterPhase').value = 'all';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('searchInput').value = '';
+      renderDailyList();
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const sorted = [...plan].sort((a, b) => a.date.localeCompare(b.date));
+      const target = sorted.find(d => d.date === todayIso) || sorted.find(d => d.status === 'pending') || sorted[0];
+      if (!target) return;
+
+      const el = document.getElementById('card-' + target.id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-goldMuted');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-goldMuted'), 2200);
+        showToast('Jumped to ' + formatDisplayDate(target.date));
+      }
+    }
+
+    // PHASE OVERVIEW
+    function renderPhaseOverview() {
+      const grid = document.getElementById('phasesOverviewGrid');
+      grid.innerHTML = [1, 2, 3, 4, 5, 6].map(p => {
+        const info = PHASES[p];
+        const items = plan.filter(d => d.phase === p);
+        const done = items.filter(d => d.status === 'done' || d.status === 'extra').length;
+        const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${info.color}">Phase ${p}</span>
+                <span class="text-xs text-stone-500 font-medium">${info.dates}</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-emeraldDeep">${info.name}</h3>
+              <p class="text-sm text-stone-500 mt-1">${done} of ${items.length} days completed (${pct}%)</p>
+              <div class="w-full h-2.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-emeraldMid rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <button onclick="filterToPhase(${p})" class="mt-4 w-full py-2 rounded-xl bg-sageSoft/70 hover:bg-sageSoft text-emeraldDeep font-semibold text-sm transition">
+              View Phase ${p} Days →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // RED PAGES LOG
+    function renderRedPages() {
+      const list = document.getElementById('redPagesList');
+      document.getElementById('redPageTotalLabel').textContent = `${redPages.length} items`;
+
+      if (!redPages.length) {
+        list.innerHTML = `<p class="text-sm text-stone-500 text-center py-6">No red pages logged yet. Whenever a page hesitates, add it above!</p>`;
+        return;
+      }
+
+      list.innerHTML = redPages.map(r => {
+        const badge = r.status === 'Fixed'
+          ? 'bg-sageSoft text-emeraldDeep border-sageMid'
+          : (r.status === 'Needs Repeat' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-stone-200/80 bg-ivory">
+            <div>
+              <p class="text-sm font-semibold text-charcoal">${escapeHtml(r.surah)} <span class="text-stone-500 font-normal">— ${escapeHtml(r.page)}</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="updateRedPageStatus('${r.id}', this.value)" class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${badge}">
+                <option value="Shaky" ${r.status === 'Shaky' ? 'selected' : ''}>Shaky</option>
+                <option value="Needs Repeat" ${r.status === 'Needs Repeat' ? 'selected' : ''}>Needs Repeat</option>
+                <option value="Fixed" ${r.status === 'Fixed' ? 'selected' : ''}>Fixed</option>
+              </select>
+              <button onclick="deleteRedPage('${r.id}')" class="text-xs text-rose-600 hover:underline px-1.5">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addRedPage(e) {
+      e.preventDefault();
+      const surah = document.getElementById('rpSurah').value.trim();
+      const page = document.getElementById('rpPage').value.trim();
+      const status = document.getElementById('rpStatus').value;
+      if (!surah || !page) return;
+      redPages.unshift({ id: 'rp-' + Date.now(), surah, page, status });
+      saveData();
+      e.target.reset();
+      renderRedPages();
+      renderDashboard();
+      showToast('Red page logged');
+    }
+
+    function updateRedPageStatus(id, status) {
+      const rp = redPages.find(x => x.id === id);
+      if (!rp) return;
+      rp.status = status;
+      saveData();
+      renderRedPages();
+      renderDashboard();
+    }
+
+    function deleteRedPage(id) {
+      redPages = redPages.filter(x => x.id !== id);
+      saveData();
+      renderRedPages();
+      renderDashboard();
+    }
+
+    // MODAL: EDIT / ADD DAY
+    function openEditModal(id) {
+      const day = plan.find(d => d.id === id);
+      if (!day) return;
+      document.getElementById('modalTitle').textContent = 'Edit Day';
+      document.getElementById('editDayId').value = day.id;
+      document.getElementById('editDate').value = day.date;
+      document.getElementById('editPhase').value = day.phase;
+      document.getElementById('editMainTask').value = day.mainTask;
+      document.getElementById('editSabqi').value = day.sabqi || '';
+      document.getElementById('editManzil').value = day.manzil || '';
+      document.getElementById('editStatus').value = day.status;
+      document.getElementById('editNotes').value = day.notes || '';
+      document.getElementById('deleteDayBtn').classList.remove('hidden');
+      document.getElementById('editModal').classList.remove('hidden');
+      document.getElementById('editModal').classList.add('flex');
+    }
+
+    function openAddTaskModal() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      document.getElementById('modalTitle').textContent = 'Add Extra / Custom Day';
+      document.getElementById('editDayId').value = '';
+      document.getElementById('editDate').value = todayIso;
+      document.getElementById('editPhase').value = '1';
+      document.getElementById('editMainTask').value = '';
+      document.getElementById('editSabqi').value = '';
+      document.getElementById('editManzil').value = '';
+      document.getElementById('editStatus').value = 'pending';
+      document.getElementById('editNotes').value = '';
+      document.getElementById('deleteDayBtn').classList.add('hidden');
+      document.getElementById('editModal').classList.remove('hidden');
+      document.getElementById('editModal').classList.add('flex');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      document.getElementById('editModal').classList.remove('flex');
+    }
+
+    function saveDayEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editDayId').value;
+      const payload = {
+        date: document.getElementById('editDate').value,
+        phase: Number(document.getElementById('editPhase').value),
+        mainTask: document.getElementById('editMainTask').value.trim(),
+        sabqi: document.getElementById('editSabqi').value.trim(),
+        manzil: document.getElementById('editManzil').value.trim(),
+        status: document.getElementById('editStatus').value,
+        notes: document.getElementById('editNotes').value.trim(),
+      };
+      payload.mainDone = (payload.status === 'done' || payload.status === 'extra');
+      payload.recapDone = payload.mainDone;
+
+      if (id) {
+        const idx = plan.findIndex(d => d.id === id);
+        if (idx !== -1) plan[idx] = { ...plan[idx], ...payload };
+        showToast('Day updated');
+      } else {
+        plan.push({ id: 'custom-' + Date.now(), ...payload });
+        showToast('Extra day added!');
+      }
+      saveData();
+      closeEditModal();
+      renderDashboard();
+      renderDailyList();
+      renderPhaseOverview();
+    }
+
+    function deleteCurrentDay() {
+      const id = document.getElementById('editDayId').value;
+      if (!id) return;
+      plan = plan.filter(d => d.id !== id);
+      saveData();
+      closeEditModal();
+      renderDashboard();
+      renderDailyList();
+      renderPhaseOverview();
+      showToast('Day removed');
+    }
+
+    // SHIFT FUTURE DATES
+    function shiftFutureDates(delta) {
+      let count = 0;
+      plan.forEach(day => {
+        if (day.status !== 'done' && day.status !== 'extra') {
+          day.date = addDaysISO(day.date, delta);
+          count++;
+        }
+      });
+      saveData();
+      renderDashboard();
+      renderDailyList();
+      showToast(`Shifted ${count} uncompleted days by ${delta > 0 ? '+' : ''}${delta} day(s)`);
+    }
+
+    // BACKUP / IMPORT / RESET
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ plan, redPages, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hafidha-journey-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exported');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.plan)) plan = data.plan;
+          if (Array.isArray(data.redPages)) redPages = data.redPages;
+          saveData();
+          renderDashboard();
+          renderDailyList();
+          renderPhaseOverview();
+          renderRedPages();
+          showToast('Backup imported successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetPlan() {
+      plan = buildDefaultPlan();
+      redPages = [];
+      saveData();
+      renderDashboard();
+      renderDailyList();
+      renderPhaseOverview();
+      renderRedPages();
+      showToast('Plan reset to default 313-day schedule');
+    }
+
+    // TABS
+    function switchTab(tab) {
+      currentTab = tab;
+      ['daily', 'phases', 'redpages', 'adjust'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-charcoal/80', 'hover:bg-white/70');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-charcoal/80', 'hover:bg-white/70');
+        }
+      });
+      if (tab === 'phases') renderPhaseOverview();
+      if (tab === 'redpages') renderRedPages();
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderDashboard();
+      renderDailyList();
+      renderPhaseOverview();
+      renderRedPages();
+    });
+  </script>
+</body>
+</html>
